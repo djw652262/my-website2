@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dave's Website</title>
+  <style>
+    :root {
+      --bg: #04141b;
+      --bg-soft: #0f2733;
+      --panel: rgba(7, 25, 33, 0.72);
+      --panel-strong: rgba(10, 36, 48, 0.92);
+      --line: rgba(156, 223, 218, 0.22);
+      --text: #eef7f5;
+      --muted: #a8c5c0;
+      --accent: #72f2db;
+      --accent-warm: #ffd27d;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 161, 189, 0.3), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 210, 125, 0.14), transparent 25%),
+        linear-gradient(180deg, #031018 0%, #08212c 45%, #041116 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+      opacity: 0.35;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 24px 48px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(4, 20, 27, 0.92), rgba(13, 42, 53, 0.74));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -12% -32% auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(114, 242, 219, 0.25), transparent 70%);
+      filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(114, 242, 219, 0.12);
+      border: 1px solid rgba(114, 242, 219, 0.22);
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .hero h1 {
+      max-width: 11ch;
+      margin-top: 18px;
+      font-size: clamp(3rem, 7vw, 5.9rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.98rem;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button--primary {
+      background: linear-gradient(135deg, var(--accent), #4cd6f0);
+      color: #06222c;
+      font-weight: 700;
+    }
+
+    .button--secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .section {
+      margin-top: 28px;
+      padding: 28px 24px 32px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .section__header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .section__header p {
+      max-width: 540px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(160deg, rgba(9, 33, 43, 0.92), rgba(6, 17, 22, 0.92));
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 210, 125, 0.24), transparent 70%);
+    }
+
+    .card__tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent-warm);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 28ch;
+    }
+
+    .card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card__button {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(114, 242, 219, 0.12);
+      border: 1px solid rgba(114, 242, 219, 0.22);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel-strong);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.01);
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 26%, rgba(3, 14, 19, 0.12) 48%, rgba(3, 14, 19, 0.84) 100%);
+    }
+
+    .photo__caption {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1;
+    }
+
+    .photo__caption span {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+    }
+
+    .photo__caption p {
+      line-height: 1.5;
+      color: #f7fbfa;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .photo--wide {
+      grid-column: span 7;
+    }
+
+    .photo--tall {
+      grid-column: span 5;
+      min-height: 576px;
+    }
+
+    .photo--medium {
+      grid-column: span 4;
+      min-height: 340px;
+    }
+
+    .photo--highlight {
+      grid-column: span 8;
+      min-height: 340px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero,
+      .section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .section__header {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .photo--wide,
+      .photo--tall,
+      .photo--medium,
+      .photo--highlight {
+        grid-column: auto;
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">Dave's First Website</span>
+      <h1>Projects and travel moments, all in one place.</h1>
+      <p>
+        This site now has room for the first games I have built and a visual collection from my recent trip through South East Asia.
+        It is still an early project, but it already feels much more like a personal home on the web.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#projects">View projects</a>
+        <a class="button button--secondary" href="#gallery">Open the gallery</a>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section__header">
+        <div>
+          <span class="eyebrow">Featured Work</span>
+          <h2>Projects</h2>
+        </div>
+        <p>A growing set of experiments, starting with a playable Snake game built as one of my first projects with Codex.</p>
+      </div>
+
+      <div class="projects">
+        <article class="card">
+          <span class="card__tag">New card</span>
+          <h3>Snake Game</h3>
+          <p>this is my first snake project created using Codex</p>
+          <div class="card__actions">
+            <a class="card__button" href="snake/">Play the live game</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section__header">
+        <div>
+          <span class="eyebrow">Travel Gallery</span>
+          <h2>2026 South East Asia</h2>
+        </div>
+        <p>A bright mix of island water, limestone cliffs, harbour lights, and late-night food stops from a recent trip.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="photo photo--wide">
+          <img src="assets/photos/IMG_7002.jpeg" alt="Swimming in clear turquoise water beside cliffs">
+          <figcaption class="photo__caption">
+            <span>Lagoon Swim</span>
+            <p>Crystal-clear water, steep cliffs, and one of the most refreshing swims of the trip.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo photo--tall">
+          <img src="assets/photos/IMG_7012.jpeg" alt="Turquoise cove with limestone cliffs and boats">
+          <figcaption class="photo__caption">
+            <span>Cliffside Stop</span>
+            <p>A speedboat pause in a glowing cove where the rock walls felt almost unreal.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo photo--medium">
+          <img src="assets/photos/IMG_7023.jpeg" alt="Beach with calm turquoise water and cliffs in the distance">
+          <figcaption class="photo__caption">
+            <span>Quiet Shore</span>
+            <p>Soft sand, glassy water, and a perfect calm moment before heading back out.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo photo--medium">
+          <img src="assets/photos/IMG_7545.jpeg" alt="People looking at a lit-up harbour skyline at night">
+          <figcaption class="photo__caption">
+            <span>Harbour Night</span>
+            <p>City lights reflecting on the water made this evening stop feel cinematic.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo photo--highlight">
+          <img src="assets/photos/IMG_7560.jpeg" alt="Family holding bubble waffles outside a pancake shop">
+          <figcaption class="photo__caption">
+            <span>Sweet Finish</span>
+            <p>A late-night pancake and bubble waffle stop that turned into one of the trip's best food memories.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="footer">Built for GitHub Pages with a Snake game, a travel gallery, and more updates still to come.</p>
+  </main>
+</body>
+</html>
